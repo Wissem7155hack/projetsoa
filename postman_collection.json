@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Portefeuille électronique - Tests REST (SOA)",
+    "_postman_id": "00000000-0000-0000-0000-000000000001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests du service REST Portefeuille électronique. Base : http://localhost:8080/portefeuille-electronique/api/comptes"
+  },
+  "item": [
+    {
+      "name": "GET lister tous les comptes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/comptes",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "response": []
+      }
+    },
+    {
+      "name": "GET consulter un compte (id=1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/1",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "response": []
+      }
+    },
+    {
+      "name": "POST creer un compte",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulaire\": \"Alice\",\n  \"solde\": 100\n}"
+        },
+        "url": "{{baseUrl}}",
+        "response": []
+      }
+    },
+    {
+      "name": "PUT crediter (recharger) un compte",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 50\n}"
+        },
+        "url": "{{baseUrl}}/1/crediter",
+        "response": []
+      }
+    },
+    {
+      "name": "PUT debiter (payer) sur un compte",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 30\n}"
+        },
+        "url": "{{baseUrl}}/1/debiter",
+        "response": []
+      }
+    },
+    {
+      "name": "POST virement (transfert) entre comptes",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 20\n}"
+        },
+        "url": "{{baseUrl}}/1/virement/2",
+        "response": []
+      }
+    },
+    {
+      "name": "DELETE supprimer un compte",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{baseUrl}}/99",
+        "response": []
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/portefeuille-electronique/api/comptes", "type": "string" }
+  ]
+}

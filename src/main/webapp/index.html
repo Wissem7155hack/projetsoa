@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portefeuille électronique - SOA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: white;
+      padding: 25px;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #2c3e50;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    tr:hover {
+      background: #f1f3f5;
+    }
+
+    .solde {
+      font-weight: 700;
+    }
+
+    .solde.positif {
+      color: #27ae60;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #2c3e50;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    button.secondary {
+      background: #95a5a6;
+    }
+
+    button.secondary:hover {
+      background: #7f8c8d;
+    }
+
+    button.danger {
+      background: #e74c3c;
+    }
+
+    button.danger:hover {
+      background: #c0392b;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .col-full {
+      grid-column: 1 / -1;
+    }
+
+    .msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .msg.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .msg.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .msg.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge.get {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .badge.post {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge.put {
+      background: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .badge.delete {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .api-list {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .api-list div {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Portefeuille électronique</h1>
+    <p>Service Web REST (SOA) - TD2-Tp3 - LI3 - Wissem Chtiba</p>
+  </header>
+
+  <div class="card">
+    <h2>Comptes</h2>
+    <table id="accountsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Titulaire</th>
+          <th>Solde</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="accountsBody">
+        <tr>
+          <td colspan="4" style="text-align:center; color:#777;">Chargement...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row">
+    <div class="card col-full">
+      <h2>Creer un compte</h2>
+      <div class="form-group">
+        <label>Titulaire</label>
+        <input type="text" id="createTitulaire" placeholder="Ex: Alice">
+      </div>
+      <div class="form-group">
+        <label>Solde initial</label>
+        <input type="number" id="createSolde" placeholder="0" step="0.01" min="0">
+      </div>
+      <button onclick="creerCompte()">Créer le compte</button>
+      <div class="msg success" id="msgCreate"></div>
+      <div class="msg error" id="msgCreateErr"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>Recharger un compte</h2>
+      <div class="form-group">
+        <label>ID du compte</label>
+        <input type="number" id="creditId" placeholder="ID">
+      </div>
+      <div class="form-group">
+        <label>Montant à créditer</label>
+        <input type="number" id="creditAmount" placeholder="Montant" step="0.01" min="0">
+      </div>
+      <button onclick="crediterCompte()">Créditer</button>
+      <div class="msg success" id="msgCredit"></div>
+      <div class="msg error" id="msgCreditErr"></div>
+    </div>
+
+    <div class="card">
+      <h2>Payer (débit)</h2>
+      <div class="form-group">
+        <label>ID du compte</label>
+        <input type="number" id="debitId" placeholder="ID">
+      </div>
+      <div class="form-group">
+        <label>Montant à débiter</label>
+        <input type="number" id="debitAmount" placeholder="Montant" step="0.01" min="0">
+      </div>
+      <button onclick="debiterCompte()">Débiter</button>
+      <div class="msg success" id="msgDebit"></div>
+      <div class="msg error" id="msgDebitErr"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card col-full">
+      <h2>Virement entre comptes</h2>
+      <div class="form-group">
+        <label>Compte source (ID)</label>
+        <input type="number" id="virementSource" placeholder="ID source">
+      </div>
+      <div class="form-group">
+        <label>Compte destination (ID)</label>
+        <input type="number" id="virementDest" placeholder="ID destination">
+      </div>
+      <div class="form-group">
+        <label>Montant à transférer</label>
+        <input type="number" id="virementAmount" placeholder="Montant" step="0.01" min="0">
+      </div>
+      <button onclick="faireVirement()">Effectuer le virement</button>
+      <div class="msg success" id="msgVirement"></div>
+      <div class="msg error" id="msgVirementErr"></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card col-full">
+      <h2>Supprimer un compte</h2>
+      <div class="form-group">
+        <label>ID du compte à supprimer</label>
+        <input type="number" id="deleteId" placeholder="ID">
+      </div>
+      <button onclick="supprimerCompte()" class="danger">Supprimer le compte</button>
+      <div class="msg success" id="msgDelete"></div>
+      <div class="msg error" id="msgDeleteErr"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>API REST - Endpoints disponibles</h2>
+    <div class="api-list">
+      <div><span class="badge get">GET</span> /api/comptes — lister tous les comptes</div>
+      <div><span class="badge get">GET</span> /api/comptes/{id} — consulter un compte</div>
+      <div><span class="badge post">POST</span> /api/comptes — créer un compte</div>
+      <div><span class="badge put">PUT</span> /api/comptes/{id}/crediter — recharger</div>
+      <div><span class="badge put">PUT</span> /api/comptes/{id}/debiter — payer</div>
+      <div><span class="badge post">POST</span> /api/comptes/{id}/virement/{destId} — virement</div>
+      <div><span class="badge delete">DELETE</span> /api/comptes/{id} — supprimer</div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; color:#666;">Réponses JSON • Codes HTTP : 200, 201, 400, 404, 500</p>
+  </div>
+
+  <script>
+    const BASE = 'http://localhost:9090/portefeuille-electronique/api/comptes';
+
+    function show(id, text, type) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'msg ' + type;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 5000);
+    }
+
+    async function chargerComptes() {
+      try {
+        const res = await fetch(BASE + '/');
+        const data = await res.json();
+        const tbody = document.getElementById('accountsBody');
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#777;">Aucun compte</td></tr>';
+          return;
+        }
+        data.forEach(c => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+        <td>${c.id}</td>
+        <td>${c.titulaire}</td>
+        <td><span class="solde ${c.solde >= 0 ? 'positif' : ''}">${c.solde.toFixed(2)} €</span></td>
+        <td></td>
+      `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        document.getElementById('accountsBody').innerHTML = '<tr><td colspan="4" style="text-align:center; color:red;">Erreur de chargement</td></tr>';
+      }
+    }
+
+    async function creerCompte() {
+      const titulaire = document.getElementById('createTitulaire').value.trim();
+      const solde = parseFloat(document.getElementById('createSolde').value || 0);
+      if (!titulaire) { show('msgCreateErr', 'Titulaire requis', 'error'); return; }
+      try {
+        const res = await fetch(BASE + '/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ titulaire, solde })
+        });
+        if (res.ok) {
+          const c = await res.json();
+          show('msgCreate', 'Compte créé : ' + c.titulaire + ' (ID ' + c.id + ', solde ' + c.solde + ' €)', 'success');
+          document.getElementById('createTitulaire').value = '';
+          document.getElementById('createSolde').value = '';
+          chargerComptes();
+        } else {
+          const err = await res.text();
+          show('msgCreateErr', 'Erreur : ' + err, 'error');
+        }
+      } catch (e) { show('msgCreateErr', 'Erreur réseau', 'error'); }
+    }
+
+    async function crediterCompte() {
+      const id = parseInt(document.getElementById('creditId').value);
+      const montant = parseFloat(document.getElementById('creditAmount').value || 0);
+      if (!id || montant <= 0) { show('msgCreditErr', 'ID et montant valides requis', 'error'); return; }
+      try {
+        const res = await fetch(BASE + '/' + id + '/crediter', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ montant })
+        });
+        if (res.ok) {
+          const c = await res.json();
+          show('msgCredit', 'Crédité ! Nouveau solde : ' + c.solde.toFixed(2) + ' €', 'success');
+          document.getElementById('creditId').value = '';
+          document.getElementById('creditAmount').value = '';
+          chargerComptes();
+        } else {
+          const err = await res.text();
+          show('msgCreditErr', 'Erreur : ' + err, 'error');
+        }
+      } catch (e) { show('msgCreditErr', 'Erreur réseau', 'error'); }
+    }
+
+    async function debiterCompte() {
+      const id = parseInt(document.getElementById('debitId').value);
+      const montant = parseFloat(document.getElementById('debitAmount').value || 0);
+      if (!id || montant <= 0) { show('msgDebitErr', 'ID et montant valides requis', 'error'); return; }
+      try {
+        const res = await fetch(BASE + '/' + id + '/debiter', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ montant })
+        });
+        if (res.ok) {
+          const c = await res.json();
+          show('msgDebit', 'Débit effectué ! Nouveau solde : ' + c.solde.toFixed(2) + ' €', 'success');
+          document.getElementById('debitId').value = '';
+          document.getElementById('debitAmount').value = '';
+          chargerComptes();
+        } else {
+          const err = await res.text();
+          show('msgDebitErr', 'Erreur : ' + err, 'error');
+        }
+      } catch (e) { show('msgDebitErr', 'Erreur réseau', 'error'); }
+    }
+
+    async function faireVirement() {
+      const source = parseInt(document.getElementById('virementSource').value);
+      const dest = parseInt(document.getElementById('virementDest').value);
+      const montant = parseFloat(document.getElementById('virementAmount').value || 0);
+      if (!source || !dest || montant <= 0) { show('msgVirementErr', 'IDs et montant valides requis', 'error'); return; }
+      try {
+        const res = await fetch(BASE + '/' + source + '/virement/' + dest, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ montant })
+        });
+        if (res.ok) {
+          show('msgVirement', 'Virement effectué avec succès !', 'success');
+          document.getElementById('virementSource').value = '';
+          document.getElementById('virementDest').value = '';
+          document.getElementById('virementAmount').value = '';
+          chargerComptes();
+        } else {
+          const err = await res.text();
+          show('msgVirementErr', 'Erreur : ' + err, 'error');
+        }
+      } catch (e) { show('msgVirementErr', 'Erreur réseau', 'error'); }
+    }
+
+    async function supprimerCompte() {
+      const id = parseInt(document.getElementById('deleteId').value);
+      if (!id) { show('msgDeleteErr', 'ID requis', 'error'); return; }
+      if (!confirm('Supprimer le compte #' + id + ' ?')) return;
+      try {
+        const res = await fetch(BASE + '/' + id, { method: 'DELETE' });
+        if (res.ok) {
+          show('msgDelete', 'Compte #' + id + ' supprimé', 'success');
+          document.getElementById('deleteId').value = '';
+          chargerComptes();
+        } else {
+          const err = await res.text();
+          show('msgDeleteErr', 'Erreur : ' + err, 'error');
+        }
+      } catch (e) { show('msgDeleteErr', 'Erreur réseau', 'error'); }
+    }
+
+    // Initialiser
+    chargerComptes();
+    setInterval(chargerComptes, 5000);
+  </script>
+
+</body>
+
+</html>
