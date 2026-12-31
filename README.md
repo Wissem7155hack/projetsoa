@@ -43,7 +43,7 @@ Persistance : JPA/Hibernate avec `persistence.xml` (base H2 embarquée, fichier 
 ## Installation dans Eclipse
 
 1. `File > Import > Existing Maven Projects`
-2. Sélectionner ce dossier : `C:\Users\ASUS\Desktop\PROJET SOA\Projet`
+2. Sélectionner le dossier du projet (celui qui contient ce README et le fichier `pom.xml`)
 3. Terminer. Eclipse résout les dépendances Maven.
 4. Ajouter un serveur **Apache Tomcat** dans Eclipse (Window > Show View > Servers).
 5. Déployer le projet sur Tomcat et démarrer le serveur.
